@@ -10,6 +10,7 @@ import { sendInquiryEmail } from '../sendgrid-service'
 import { updateChatUserEmailAdmin } from '../../db/chats'
 import { getMessagesByChatId } from '../../db/messages'
 import { logger } from '../../lib/logger'
+import { OPENAI_MODEL } from '../../config/models'
 
 dotenv.config()
 
@@ -22,9 +23,6 @@ if (!apiKey) {
 const openai = new OpenAI({
   apiKey
 })
-
-// Email detection model settings
-const EMAIL_DETECTION_MODEL = 'gpt-5.4-mini'
 
 // Tool definition for the email detection LLM
 const requestUserEmailTool = {
@@ -164,7 +162,7 @@ Do NOT call the function if:
     const conversationHistoryString = conversationHistory.slice(-5).map(msg => `${msg.role}: ${msg.content}`).join('\n')
 
     const requestOptions = {
-      model: EMAIL_DETECTION_MODEL,
+      model: OPENAI_MODEL,
       input: [
         {
           role: 'system',
@@ -231,7 +229,7 @@ Call the generate_email_summary function with:
     })
 
     const requestOptions = {
-      model: EMAIL_DETECTION_MODEL,
+      model: OPENAI_MODEL,
       input: [
         {
           role: 'user',
