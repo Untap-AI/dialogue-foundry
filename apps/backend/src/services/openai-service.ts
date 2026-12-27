@@ -1,6 +1,7 @@
 import OpenAI from 'openai'
 import dotenv from 'dotenv'
 import { MAX_MESSAGES_PER_CHAT } from '../db/messages'
+import { OPENAI_MODEL } from '../config/models'
 import type {
   ResponseCreateParams
 } from 'openai/resources/responses/responses.mjs'
@@ -35,7 +36,7 @@ export type ChatSettings = {
 
 // Default settings to use if none are provided
 export const DEFAULT_SETTINGS: Pick<ChatSettings, 'model'> = {
-  model: 'gpt-5.5',
+  model: OPENAI_MODEL,
 }
 
 /**

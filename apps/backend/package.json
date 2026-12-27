@@ -11,7 +11,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/clear-render-build.js",
     "start": "node dist/index.js",
     "start:local": "pnpm supabase-start && pnpm db-migrate && ts-node src/index.ts",
     "dev": "ts-node-dev  src/index.ts",
@@ -38,10 +38,10 @@
     "install:prod": "pnpm install --production"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^2.0.67",
+    "@ai-sdk/openai": "^2.0.147",
     "@dialogue-foundry/tsconfig": "workspace:*",
     "@honeybadger-io/js": "^6.9.1",
-"@sendgrid/mail": "^8.1.5",
+    "@sendgrid/mail": "^8.1.5",
     "@supabase/supabase-js": "^2.49.1",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",

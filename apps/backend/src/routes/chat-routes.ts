@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { streamText, convertToModelMessages, tool, stepCountIs, generateText } from 'ai'
 import { openai } from '@ai-sdk/openai'
 import { z } from 'zod'
+import { OPENAI_MODEL } from '../config/models'
 import {
   getChatById,
   createChatAdmin,
@@ -101,9 +102,8 @@ Example:
 Return ONLY the rewritten query, nothing else.`
 
     const { text } = await generateText({
-      model: openai('gpt-5.4-mini'),
+      model: openai(OPENAI_MODEL),
       prompt,
-      temperature: 0,
       providerOptions: {
         openai: {
           reasoningEffort: "low",
@@ -643,7 +643,7 @@ router.post('/stream-ai-sdk', authenticateChatAccess, async (req: CustomRequest,
     }
 
     const result = streamText({
-      model: openai('gpt-5.5'),
+      model: openai(OPENAI_MODEL),
       system: systemPrompt,
       messages: modelMessages,
       tools: shouldEnableEmailTool ? {
